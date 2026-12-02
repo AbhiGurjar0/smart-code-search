@@ -1,0 +1,204 @@
+{
+  "name": "abhi-offline-code-search",
+  "displayName": "Abhi Offline Code Search",
+  "description": "Search workspace code by snippet, formatting-independent tokens, or similarity, entirely offline.",
+  "version": "0.0.2",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhigurjar0/smart-code-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abhigurjar0/smart-code-search/issues"
+  },
+  "homepage": "https://github.com/abhigurjar0/smart-code-search#readme",
+  "galleryBanner": {
+    "color": "#050D35",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "search",
+    "smart search",
+    "code search",
+    "fuzzy search",
+    "multiline search",
+    "snippet search",
+    "whitespace",
+    "code similarity",
+    "developer tools"
+  ],
+  "pricing": "Free",
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "smartCodeSearch.open",
+        "title": "Open Search",
+        "category": "Smart Code Search",
+        "icon": "$(search)"
+      },
+      {
+        "command": "smartCodeSearch.clear",
+        "title": "Clear Search",
+        "category": "Smart Code Search",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "smartCodeSearch.refresh",
+        "title": "Refresh Search",
+        "category": "Smart Code Search",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "smartCodeSearch.settings",
+        "title": "Open Settings",
+        "category": "Smart Code Search",
+        "icon": "$(gear)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "smartCodeSearch",
+          "title": "Smart Code Search",
+          "icon": "media/search.svg"
+        }
+      ]
+    },
+    "views": {
+      "smartCodeSearch": [
+        {
+          "id": "smartCodeSearch.view",
+          "name": "Smart Code Search",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "smartCodeSearch.clear",
+          "when": "view == smartCodeSearch.view",
+          "group": "navigation@0"
+        },
+        {
+          "command": "smartCodeSearch.refresh",
+          "when": "view == smartCodeSearch.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "smartCodeSearch.settings",
+          "when": "view == smartCodeSearch.view",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "smartCodeSearch.open",
+        "key": "ctrl+shift+alt+f",
+        "mac": "cmd+shift+alt+f"
+      }
+    ],
+    "configuration": {
+      "title": "Smart Code Search",
+      "properties": {
+        "smartCodeSearch.defaultMode": {
+          "type": "string",
+          "default": "smart",
+          "description": "Initial matching mode.",
+          "enum": [
+            "smart",
+            "exact",
+            "normalized",
+            "fuzzy"
+          ]
+        },
+        "smartCodeSearch.minSimilarity": {
+          "type": "integer",
+          "default": 75,
+          "description": "Minimum fuzzy similarity percentage.",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "smartCodeSearch.maxResults": {
+          "type": "integer",
+          "default": 500,
+          "description": "Maximum displayed results.",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "smartCodeSearch.maxFileSizeKB": {
+          "type": "integer",
+          "default": 1024,
+          "description": "Maximum searchable file size in KiB.",
+          "minimum": 1,
+          "maximum": 16384,
+          "scope": "resource"
+        },
+        "smartCodeSearch.caseSensitive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Match letter case by default."
+        },
+        "smartCodeSearch.respectGitIgnore": {
+          "type": "boolean",
+          "default": true,
+          "description": "Apply workspace and nested .gitignore files.",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "test:unit": "npm run compile-tests && node --test out/unit/*.test.js",
+    "vsix": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "^1.146.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "ignore": "^7.0.17",
+    "minimatch": "^11.0.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "publisher": "AbhishekGurjar",
+  "icon": "media/icon.png"
+}
